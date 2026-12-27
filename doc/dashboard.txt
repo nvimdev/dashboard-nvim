@@ -1,5 +1,5 @@
 *dashboard.txt*
-                                  For Nvim 0.8.0    Last change: 2026 April 17
+                               For Nvim 0.8.0    Last change: 2026 December 27
 
 ==============================================================================
 Table of Contents                                *dashboard-table-of-contents*
@@ -14,7 +14,7 @@ Table of Contents                                *dashboard-table-of-contents*
 6. LICENSE                                                 |dashboard-license|
 7. Links                                                     |dashboard-links|
 Fancy and Blazing Fast start screen plugin of neovim  ----------------------------------- -----------------------------------
-                                      
+
 
   ----------------------------------- -----------------------------------
 
