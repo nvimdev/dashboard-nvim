@@ -268,14 +268,38 @@ function db:instance()
     return
   end
 
-  if not utils.buf_is_empty(0) then
+  local previous = api.nvim_get_current_buf()
+  local alternate = fn.bufnr('#')
+  if api.nvim_buf_get_name(previous) ~= '' or not utils.buf_is_empty(previous) then
     self.bufnr = api.nvim_create_buf(false, true)
   else
-    self.bufnr = api.nvim_get_current_buf()
+    self.bufnr = previous
   end
 
   self.winid = api.nvim_get_current_win()
   api.nvim_win_set_buf(self.winid, self.bufnr)
+
+  if
+    self.bufnr ~= previous
+    and alternate > 0
+    and alternate ~= previous
+    and fn.bufnr('#') == previous
+  then
+    local bufnr, winid = self.bufnr, self.winid
+    api.nvim_create_autocmd('BufLeave', {
+      buffer = bufnr,
+      callback = function()
+        -- Preserve the alternate file before it is replaced by the wiped dashboard.
+        if
+          api.nvim_get_current_win() == winid
+          and fn.bufnr('#') == bufnr
+          and fn.bufname(alternate) ~= ''
+        then
+          fn.setreg('#', alternate)
+        end
+      end,
+    })
+  end
 
   self:save_user_options()
 
