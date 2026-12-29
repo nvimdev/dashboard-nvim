@@ -46,6 +46,14 @@ use {
 
 # Configuration
 
+If Neovim's welcome screen flashes before the dashboard loads on `VimEnter`,
+add this to your `init.lua` before the plugin setup. The `I` flag skips the
+intro screen and leaves your other `'shortmess'` flags in place.
+
+```lua
+vim.opt.shortmess:append('I')
+```
+
 ## Options
 
 ```lua
