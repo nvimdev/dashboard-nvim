@@ -1,5 +1,5 @@
 *dashboard.txt*
-                               For Nvim 0.8.0    Last change: 2026 December 27
+                               For Nvim 0.8.0    Last change: 2026 December 29
 
 ==============================================================================
 Table of Contents                                *dashboard-table-of-contents*
@@ -61,6 +61,14 @@ Fancy and Blazing Fast start screen plugin of neovim  --------------------------
 
 ==============================================================================
 3. Configuration                                     *dashboard-configuration*
+
+If Neovim’s welcome screen flashes before the dashboard loads on `VimEnter`,
+add this to your `init.lua` before the plugin setup. The `I` flag skips the
+intro screen and leaves your other `'shortmess'` flags in place.
+
+>lua
+    vim.opt.shortmess:append('I')
+<
 
 
 OPTIONS                                      *dashboard-configuration-options*
